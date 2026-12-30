@@ -1,0 +1,57 @@
+{
+  "collection": "Learning. Always something new.",
+  "description": "A place to explore ideas, mental models and lessons that change the way we see the world, make decisions and lead.",
+  "articles": [
+    {
+      "slug": "cobra-effect",
+      "title": "The Cobra Effect, or Why Your Best Metric Will Betray You",
+      "category": "Systems thinking",
+      "description": "How a well-intentioned target can become an incentive to destroy the very outcome it was designed to improve.",
+      "author": "Behshad Beheshti",
+      "thumbnail": "assets/cobra-card.webp",
+      "hero": "assets/cobra-hero.webp",
+      "social": "assets/cobra-social.jpg",
+      "imageAlt": "An engraved gold cobra, coins and brass measuring gauge against a navy background, with opposing trend lines.",
+      "content": "content/cobra-effect.html",
+      "chapters": [
+        [
+          "why",
+          "Why it matters"
+        ],
+        [
+          "story",
+          "The story"
+        ],
+        [
+          "concept",
+          "The core concept"
+        ],
+        [
+          "visual",
+          "Visual learning"
+        ],
+        [
+          "mental-model",
+          "The mental model"
+        ],
+        [
+          "application",
+          "Executive application"
+        ],
+        [
+          "mistakes",
+          "Common mistakes"
+        ],
+        [
+          "takeaway",
+          "Take it with you"
+        ],
+        [
+          "references",
+          "References"
+        ]
+      ],
+      "datePublished": "2026-12-30"
+    }
+  ]
+}
