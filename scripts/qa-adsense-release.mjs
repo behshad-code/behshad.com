@@ -17,6 +17,9 @@ const server=createServer((req,res)=>{
 await new Promise(done=>server.listen(0,'127.0.0.1',done));
 const base='http://127.0.0.1:'+server.address().port;
 const routes=['/','/ma/','/ma/integration/','/ma/technology-diligence/','/et/biz2/','/transformation/revenue-engine/','/transformation/business-2-0/','/ma/pace-arris-integration/','/ma/private-equity-diligence/','/health/','/health/prostate/','/health/about/','/health/privacy/','/health/prostate/living-well/recovery-essentials/','/health/prostate/surgery-recovery/','/ballot/','/ballot/2026-results/','/privacy/'];
+const learningCatalog=JSON.parse(readFileSync(resolve(root,'learning/catalog.json'),'utf8'));
+const learningRoutes=['/learning/',...learningCatalog.articles.map(a=>'/learning/'+a.slug+'/')];
+routes.push(...learningRoutes);
 const widths=[{name:'desktop',width:1440,height:900},{name:'tablet',width:820,height:1180},{name:'mobile',width:390,height:844}];
 const failures=[],observations=[],errors=[];
 let checks=0,browser;
@@ -84,6 +87,43 @@ try{
     assert(await page.locator('#'+fragment).isVisible(),'fragment '+fragment);
    }
   });
+  await check(vp.name+' Learning navigation and editorial assets',async()=>{
+   await page.goto(base+'/#beyond',{waitUntil:'networkidle'});
+   const tile=page.locator('a.interest-tile[href="/learning/"]');
+   assert.equal(await tile.count(),1,'one direct Learning link');
+   assert(/Always something new\./.test(await tile.innerText()),'preserved tile wording');
+   assert.equal(await page.locator('[data-interest="reading"]').count(),0,'no legacy Learning modal trigger');
+   await tile.press('Enter'); await page.waitForURL(base+'/learning/');
+   const cards=page.locator('a.lesson-card');
+   assert.equal(await cards.count(),learningCatalog.articles.length,'one card per published lesson');
+   await page.screenshot({path:resolve(out,'learning-library-'+vp.name+'.png'),fullPage:true});
+   for(const [i,article] of learningCatalog.articles.entries()){
+    const path='/learning/'+article.slug+'/';
+    const card=page.locator('a.lesson-card[href="'+path+'"]');
+    assert.equal(await card.count(),1,'catalog entry '+article.slug);
+    await card.press('Enter');await page.waitForURL(base+path);
+    assert.equal(await page.locator('article h1').count(),1,'article heading');
+    for(const [id] of article.chapters){
+     assert.equal(await page.locator('.lesson-toc a[href="#'+id+'"]').count(),1,'section link '+id);
+     assert.equal(await page.locator('[id="'+id+'"]').count(),1,'section target '+id);
+    }
+    await page.locator('article img').evaluateAll(images=>images.forEach(img=>{img.loading='eager'}));
+    await page.waitForFunction(()=>[...document.querySelectorAll('article img')].every(img=>img.complete&&img.naturalWidth>0));
+    assert.equal(await page.locator('meta[property="og:image"]').getAttribute('content'),'https://behshad.com/learning/'+article.social,'social preview');
+    const structured=JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
+    assert(structured.some(data=>data['@type']==='Article'&&data.headline===article.title),'Article schema');
+    assert(structured.some(data=>data['@type']==='BreadcrumbList'),'breadcrumb schema');
+    const nav=page.locator('.lesson-nav');
+    assert.equal(await nav.locator('a[rel="prev"]').count(),i===0?0:1);
+    assert.equal(await nav.locator('a[rel="next"]').count(),i===learningCatalog.articles.length-1?0:1);
+    if(i>0)assert.equal(await nav.locator('a[rel="prev"]').getAttribute('href'),'/learning/'+learningCatalog.articles[i-1].slug+'/');
+    if(i<learningCatalog.articles.length-1)assert.equal(await nav.locator('a[rel="next"]').getAttribute('href'),'/learning/'+learningCatalog.articles[i+1].slug+'/');
+    await page.screenshot({path:resolve(out,'learning-'+article.slug+'-'+vp.name+'.png'),fullPage:true});
+    await nav.locator('a[href="/learning/"]').press('Enter');await page.waitForURL(base+'/learning/');
+   }
+   await page.locator('.learning-crumbs a[href="/#beyond"]').press('Enter');
+   await page.waitForURL(base+'/#beyond');
+  });
   await check(vp.name+' health transparency',async()=>{
    await page.goto(base+'/health/about/',{waitUntil:'networkidle'});
    assert(/Amazon Associate/i.test(await page.locator('main').innerText()));
@@ -112,6 +152,11 @@ try{
   });
   await context.close();
  }
+ await check('Learning sitemap coverage',async()=>{
+  const res=await fetch(base+'/sitemap.xml');assert.equal(res.status,200);
+  const xml=await res.text();
+  for(const route of learningRoutes)assert(xml.includes('<loc>https://behshad.com'+route+'</loc>'),'missing sitemap URL '+route);
+ });
  await check('ads.txt publisher record',async()=>{
   const res=await fetch(base+'/ads.txt');assert.equal(res.status,200);
   assert.equal((await res.text()).trim(),'google.com, pub-4294942200921720, DIRECT, f08c47fec0942fa0');
