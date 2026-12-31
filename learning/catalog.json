@@ -154,6 +154,57 @@
         ]
       ],
       "datePublished": "2026-12-31"
+    },
+    {
+      "slug": "compounding",
+      "title": "The Eighth Wonder — Why Compounding Breaks Your Intuition",
+      "category": "Finance & economics",
+      "description": "Why time, consistency and protecting the base matter more than our linear intuition suggests, in money, talent and business.",
+      "author": "Behshad Beheshti",
+      "thumbnail": "assets/compounding-card.webp",
+      "hero": "assets/compounding-hero.webp",
+      "social": "assets/compounding-social.jpg",
+      "imageAlt": "A gold engraved chessboard and an abundant wheat sheaf tracing a rising arc against midnight navy.",
+      "content": "content/compounding.html",
+      "chapters": [
+        [
+          "why",
+          "Why it matters"
+        ],
+        [
+          "story",
+          "The story"
+        ],
+        [
+          "concept",
+          "The core concept"
+        ],
+        [
+          "visual",
+          "Visual learning"
+        ],
+        [
+          "mental-model",
+          "The mental model"
+        ],
+        [
+          "application",
+          "Executive application"
+        ],
+        [
+          "mistakes",
+          "Common mistakes"
+        ],
+        [
+          "takeaway",
+          "Take it with you"
+        ],
+        [
+          "references",
+          "References"
+        ]
+      ],
+      "datePublished": "2026-12-31"
     }
   ]
 }
