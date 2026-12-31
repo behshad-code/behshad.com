@@ -103,6 +103,57 @@
         ]
       ],
       "datePublished": "2026-12-31"
+    },
+    {
+      "slug": "ooda-loop",
+      "title": "Get Inside Their Loop — John Boyd and the Power of Tempo",
+      "category": "Strategy",
+      "description": "How the OODA loop helps leaders sense change, challenge assumptions and act at the right tempo.",
+      "author": "Behshad Beheshti",
+      "thumbnail": "assets/ooda-card.webp",
+      "hero": "assets/ooda-hero.webp",
+      "social": "assets/ooda-social.jpg",
+      "imageAlt": "An engraved vintage jet inside a gold gyroscope with four connected waypoints against a midnight navy sky.",
+      "content": "content/ooda-loop.html",
+      "chapters": [
+        [
+          "why",
+          "Why it matters"
+        ],
+        [
+          "story",
+          "The story"
+        ],
+        [
+          "concept",
+          "The core concept"
+        ],
+        [
+          "visual",
+          "Visual learning"
+        ],
+        [
+          "mental-model",
+          "The mental model"
+        ],
+        [
+          "application",
+          "Executive application"
+        ],
+        [
+          "mistakes",
+          "Common mistakes"
+        ],
+        [
+          "takeaway",
+          "Take it with you"
+        ],
+        [
+          "references",
+          "References"
+        ]
+      ],
+      "datePublished": "2026-12-31"
     }
   ]
 }
