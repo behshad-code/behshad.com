@@ -1,0 +1,209 @@
+{
+  "collection": "Learning. Always something new.",
+  "description": "A place to explore ideas, mental models and lessons that change the way we see the world, make decisions and lead.",
+  "articles": [
+    {
+      "slug": "cobra-effect",
+      "title": "The Cobra Effect, or Why Your Best Metric Will Betray You",
+      "category": "Systems thinking",
+      "description": "How a well-intentioned target can become an incentive to destroy the very outcome it was designed to improve.",
+      "author": "Behshad Beheshti",
+      "thumbnail": "assets/cobra-card.webp",
+      "hero": "assets/cobra-hero.webp",
+      "social": "assets/cobra-social.jpg",
+      "imageAlt": "An engraved gold cobra, coins and brass measuring gauge against a navy background, with opposing trend lines.",
+      "content": "content/cobra-effect.html",
+      "chapters": [
+        [
+          "why",
+          "Why it matters"
+        ],
+        [
+          "story",
+          "The story"
+        ],
+        [
+          "concept",
+          "The core concept"
+        ],
+        [
+          "visual",
+          "Visual learning"
+        ],
+        [
+          "mental-model",
+          "The mental model"
+        ],
+        [
+          "application",
+          "Executive application"
+        ],
+        [
+          "mistakes",
+          "Common mistakes"
+        ],
+        [
+          "takeaway",
+          "Take it with you"
+        ],
+        [
+          "references",
+          "References"
+        ]
+      ],
+      "datePublished": "2026-12-30"
+    },
+    {
+      "slug": "inversion",
+      "title": "Invert, Always Invert — Solving Problems Backwards",
+      "category": "Mental models",
+      "description": "A practical mental model for uncovering blind spots, reducing risk and solving difficult problems by working backward.",
+      "author": "Behshad Beheshti",
+      "thumbnail": "assets/inversion-card.webp",
+      "hero": "assets/inversion-hero.webp",
+      "social": "assets/inversion-social.jpg",
+      "imageAlt": "A gold maze and reversed arrow connect a trophy, compass and hourglass on a midnight navy background.",
+      "content": "content/inversion.html",
+      "chapters": [
+        [
+          "why",
+          "Why it matters"
+        ],
+        [
+          "story",
+          "The story"
+        ],
+        [
+          "concept",
+          "The core concept"
+        ],
+        [
+          "visual",
+          "Visual learning"
+        ],
+        [
+          "mental-model",
+          "The mental model"
+        ],
+        [
+          "application",
+          "Executive application"
+        ],
+        [
+          "mistakes",
+          "Common mistakes"
+        ],
+        [
+          "takeaway",
+          "Take it with you"
+        ],
+        [
+          "references",
+          "References"
+        ]
+      ],
+      "datePublished": "2026-12-31"
+    },
+    {
+      "slug": "ooda-loop",
+      "title": "Get Inside Their Loop — John Boyd and the Power of Tempo",
+      "category": "Strategy",
+      "description": "How the OODA loop helps leaders sense change, challenge assumptions and act at the right tempo.",
+      "author": "Behshad Beheshti",
+      "thumbnail": "assets/ooda-card.webp",
+      "hero": "assets/ooda-hero.webp",
+      "social": "assets/ooda-social.jpg",
+      "imageAlt": "An engraved vintage jet inside a gold gyroscope with four connected waypoints against a midnight navy sky.",
+      "content": "content/ooda-loop.html",
+      "chapters": [
+        [
+          "why",
+          "Why it matters"
+        ],
+        [
+          "story",
+          "The story"
+        ],
+        [
+          "concept",
+          "The core concept"
+        ],
+        [
+          "visual",
+          "Visual learning"
+        ],
+        [
+          "mental-model",
+          "The mental model"
+        ],
+        [
+          "application",
+          "Executive application"
+        ],
+        [
+          "mistakes",
+          "Common mistakes"
+        ],
+        [
+          "takeaway",
+          "Take it with you"
+        ],
+        [
+          "references",
+          "References"
+        ]
+      ],
+      "datePublished": "2026-12-31"
+    },
+    {
+      "slug": "compounding",
+      "title": "The Eighth Wonder — Why Compounding Breaks Your Intuition",
+      "category": "Finance & economics",
+      "description": "Why time, consistency and protecting the base matter more than our linear intuition suggests, in money, talent and business.",
+      "author": "Behshad Beheshti",
+      "thumbnail": "assets/compounding-card.webp",
+      "hero": "assets/compounding-hero.webp",
+      "social": "assets/compounding-social.jpg",
+      "imageAlt": "A gold engraved chessboard and an abundant wheat sheaf tracing a rising arc against midnight navy.",
+      "content": "content/compounding.html",
+      "chapters": [
+        [
+          "why",
+          "Why it matters"
+        ],
+        [
+          "story",
+          "The story"
+        ],
+        [
+          "concept",
+          "The core concept"
+        ],
+        [
+          "visual",
+          "Visual learning"
+        ],
+        [
+          "mental-model",
+          "The mental model"
+        ],
+        [
+          "application",
+          "Executive application"
+        ],
+        [
+          "mistakes",
+          "Common mistakes"
+        ],
+        [
+          "takeaway",
+          "Take it with you"
+        ],
+        [
+          "references",
+          "References"
+        ]
+      ]
+    }
+  ]
+}
