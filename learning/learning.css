@@ -148,3 +148,42 @@
 .ooda-time{display:flex;justify-content:space-between;gap:8px;margin-left:90px;border-top:1px solid #c7baa2;padding-top:8px;font-size:.76rem;color:#52646a}
 @media(max-width:900px){.lesson-flow.ooda-flow{grid-template-columns:1fr}}
 @media(max-width:620px){.ooda-track{grid-template-columns:1fr;gap:4px}.ooda-time{margin-left:0}.ooda-blocks span{font-size:.78rem;padding:7px 4px}}
+
+/* Compounding lesson: calculated growth curves and a readable financial comparison. */
+.compound-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 auto 22px;max-width:860px}
+.compound-results>div{padding:16px 18px;background:#e4efea;border:1px solid #b9d2c9;border-radius:7px;display:flex;flex-direction:column;gap:5px;line-height:1.3;color:#205b50}
+.compound-results>div+div{background:#efeeea;border-color:#d6d4cc;color:#47565d}
+.compound-results span{font-size:.83rem;font-weight:600}
+.compound-results strong{font:700 clamp(1.55rem,4vw,2.65rem)/1.2 var(--sans);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.compound-plot{display:grid;grid-template-columns:clamp(43px,9vw,67px) minmax(0,1fr);grid-template-rows:clamp(220px,31vw,350px) auto auto;gap:0 8px;max-width:860px;margin:0 auto;color:#465b63;font-size:.83rem}
+.compound-y{display:flex;flex-direction:column;justify-content:space-between;text-align:right;line-height:1;transform:translateY(-.4em)}
+.compound-grid{position:relative;border-left:1px solid #85938f;border-bottom:1px solid #85938f;background:repeating-linear-gradient(to bottom,#d9e0db 0,#d9e0db 1px,transparent 1px,transparent 20%);overflow:hidden}
+.compound-tail{position:absolute;inset:0 0 0 75%;background:#dfcba34d;border-left:1px dashed #a88b4e}
+.compound-tail span{position:absolute;top:9px;left:3px;right:3px;text-align:center;font-weight:600;font-size:.72rem;color:#775016;line-height:1.2}
+.compound-line{position:absolute;inset:0}
+.compound-grow{background:#246b68}
+.compound-flat{background:#66757b}
+.compound-x{grid-column:2;display:flex;justify-content:space-between;padding-top:7px;font-variant-numeric:tabular-nums}
+.compound-axis-caption{grid-column:2;text-align:center;margin:4px 0 0;color:#52656d;font-size:.8rem}
+.compound-key{background:#246b68}.linear-key{background:#66757b}
+.compound-insight{display:flex;gap:14px;align-items:center;max-width:860px;margin:20px auto 0;padding:15px 18px;border-left:4px solid #b4802d;background:#f1e8d5;color:#233d48;line-height:1.5}
+.compound-insight strong{color:#775016;font:700 clamp(1.8rem,4vw,2.4rem)/1 var(--sans)}
+.compound-chart .table-scroll{max-width:860px;margin:20px auto 0}
+.compound-table td{font-variant-numeric:tabular-nums}
+.compound-table td:nth-child(2){color:#205b50;font-weight:700}
+.compound-table td:last-child{color:#465b63}
+.compound-penny-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.compound-penny-grid>div{display:flex;flex-direction:column;gap:8px;justify-content:center;padding:15px 10px;background:#f3eee3;border:1px solid #d6ccb9;border-radius:7px;min-height:92px;text-align:center;line-height:1.25}
+.compound-penny-grid span{font-size:.8rem;color:#4b5d65;font-weight:600}
+.compound-penny-grid strong{font-size:clamp(.82rem,1.65vw,1.17rem);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.compound-penny-grid>div:last-child{background:#123242;border-color:#123242;color:#fffdf9}
+.compound-penny-grid>div:last-child span{color:#e7d0a1}
+.compound-formula{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;font-size:clamp(.88rem,2vw,1.16rem);color:#193d4a;font-weight:600;margin:0 0 16px}
+.compound-formula span:nth-child(odd){background:#f3eee3;border-radius:5px;border:1px solid #d6ccb9;padding:10px 12px}
+.compound-examples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:560px;margin:auto}
+.compound-examples>div{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:12px 16px;border-radius:6px;background:#e4efea;color:#205b50;font-size:.95rem}
+.compound-examples strong{font-size:1.4rem}
+@media(max-width:900px){.compound-penny-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.compound-penny-grid>div:last-child{grid-column:1/-1}.compound-penny-grid strong{font-size:1.15rem}}
+@media(max-width:620px){.compound-results{gap:8px}.compound-results>div{padding:12px 8px}.compound-results span{font-size:.74rem}.compound-plot{font-size:.72rem;gap:0 4px}.compound-tail span{font-size:.65rem;top:6px}.compound-insight{align-items:flex-start;padding:12px;font-size:.86rem}.compound-examples>div{flex-direction:column;align-items:flex-start;padding:10px 12px}}
+.compound-grow{clip-path:polygon(0.000% 97.580%,2.500% 97.380%,5.000% 97.160%,7.500% 96.918%,10.000% 96.652%,12.500% 96.359%,15.000% 96.037%,17.500% 95.683%,20.000% 95.293%,22.500% 94.864%,25.000% 94.393%,27.500% 93.874%,30.000% 93.303%,32.500% 92.675%,35.000% 91.985%,37.500% 91.226%,40.000% 90.390%,42.500% 89.471%,45.000% 88.460%,47.500% 87.348%,50.000% 86.125%,52.500% 84.780%,55.000% 83.299%,57.500% 81.671%,60.000% 79.881%,62.500% 77.911%,65.000% 75.744%,67.500% 73.360%,70.000% 70.738%,72.500% 67.854%,75.000% 64.681%,77.500% 61.191%,80.000% 57.352%,82.500% 53.130%,85.000% 48.485%,87.500% 43.375%,90.000% 37.755%,92.500% 31.572%,95.000% 24.771%,97.500% 17.290%,100.000% 9.061%,100.000% 9.901%,97.500% 18.130%,95.000% 25.611%,92.500% 32.412%,90.000% 38.595%,87.500% 44.215%,85.000% 49.325%,82.500% 53.970%,80.000% 58.192%,77.500% 62.031%,75.000% 65.521%,72.500% 68.694%,70.000% 71.578%,67.500% 74.200%,65.000% 76.584%,62.500% 78.751%,60.000% 80.721%,57.500% 82.511%,55.000% 84.139%,52.500% 85.620%,50.000% 86.965%,47.500% 88.188%,45.000% 89.300%,42.500% 90.311%,40.000% 91.230%,37.500% 92.066%,35.000% 92.825%,32.500% 93.515%,30.000% 94.143%,27.500% 94.714%,25.000% 95.233%,22.500% 95.704%,20.000% 96.133%,17.500% 96.523%,15.000% 96.877%,12.500% 97.199%,10.000% 97.492%,7.500% 97.758%,5.000% 98.000%,2.500% 98.220%,0.000% 98.420%)}
+.compound-flat{clip-path:polygon(0.000% 97.580%,2.500% 97.380%,5.000% 97.180%,7.500% 96.980%,10.000% 96.780%,12.500% 96.580%,15.000% 96.380%,17.500% 96.180%,20.000% 95.980%,22.500% 95.780%,25.000% 95.580%,27.500% 95.380%,30.000% 95.180%,32.500% 94.980%,35.000% 94.780%,37.500% 94.580%,40.000% 94.380%,42.500% 94.180%,45.000% 93.980%,47.500% 93.780%,50.000% 93.580%,52.500% 93.380%,55.000% 93.180%,57.500% 92.980%,60.000% 92.780%,62.500% 92.580%,65.000% 92.380%,67.500% 92.180%,70.000% 91.980%,72.500% 91.780%,75.000% 91.580%,77.500% 91.380%,80.000% 91.180%,82.500% 90.980%,85.000% 90.780%,87.500% 90.580%,90.000% 90.380%,92.500% 90.180%,95.000% 89.980%,97.500% 89.780%,100.000% 89.580%,100.000% 90.420%,97.500% 90.620%,95.000% 90.820%,92.500% 91.020%,90.000% 91.220%,87.500% 91.420%,85.000% 91.620%,82.500% 91.820%,80.000% 92.020%,77.500% 92.220%,75.000% 92.420%,72.500% 92.620%,70.000% 92.820%,67.500% 93.020%,65.000% 93.220%,62.500% 93.420%,60.000% 93.620%,57.500% 93.820%,55.000% 94.020%,52.500% 94.220%,50.000% 94.420%,47.500% 94.620%,45.000% 94.820%,42.500% 95.020%,40.000% 95.220%,37.500% 95.420%,35.000% 95.620%,32.500% 95.820%,30.000% 96.020%,27.500% 96.220%,25.000% 96.420%,22.500% 96.620%,20.000% 96.820%,17.500% 97.020%,15.000% 97.220%,12.500% 97.420%,10.000% 97.620%,7.500% 97.820%,5.000% 98.020%,2.500% 98.220%,0.000% 98.420%)}
