@@ -3,8 +3,8 @@
 **Repository:** `behshad-code/behshad.com`  
 **Production branch:** `main` (protected; use a branch and pull request)  
 **Published site:** `https://behshad.com/` through GitHub Pages  
-**Scope:** Main website, Men's Health Compass, Ballot Compass, and future subprojects  
-**Maintained:** November 9, 2026
+**Scope:** Main website, Men's Health Compass, Ballot Compass, Learning library, and future subprojects  
+**Maintained:** December 31, 2026
 
 > **Start here in every fresh development session.** This runbook is a durable, repository-backed reference. Do not depend on assumptions about chat memory, shell availability, cached credentials, or an earlier tool configuration.
 
@@ -36,7 +36,7 @@ Before making changes:
 
 1. Read `AGENTS.md` (repo-wide non-negotiable safety, previews, and release rules).
 2. Read `README.md` and inspect current `main`, relevant PRs, and active work. Use GitHub app reads.
-3. For Men's Health Compass also read `health/SITE-ARCHITECTURE.md` and `health/README.md`. Other projects have their own instructions.
+3. For Men's Health Compass also read `health/SITE-ARCHITECTURE.md` and `health/README.md`. For Learning articles, also read [learning/README.md](../learning/README.md) for the repeatable editorial, catalog, sandbox, QA and release procedure. Other projects have their own instructions.
 4. Read the **actual files** for the affected pages/components and their shared CSS, JS, and assets; do not rely on an older screenshot or a previous assistant's description.
 5. Identify whether the page is hand-maintained or generated. In particular:
    - The prostate home `health/prostate/index.html` is maintained directly (not produced by `health/build-v2.mjs`).
@@ -79,7 +79,7 @@ A passing source check is not a published site. A passing build is not proof tha
 ## 5. Pull request, production, and review
 
 1. Create a narrowly scoped pull request targeting protected `main` via the GitHub app. Describe files changed, site impact, tests performed, remaining uncertainty, and any user-approved content choices.
-2. Inspect the PR's exact head SHA and CI status via GitHub. Resolve failed checks on the feature branch. Do not use direct writes to `main` as a workaround for its protections.
+2. Inspect the PR's exact head SHA and CI status via GitHub. **Do not merge a production release while any applicable check is pending, queued, failed or cancelled.** Resolve failures on the feature branch; if path filters mean no checks apply to a scoped sandbox/docs-only PR, record that and perform the relevant verification explicitly. Do not use direct writes to `main` as a workaround for its protections.
 3. Obtain explicit approval for publication where not already given. Do not merge work outside the agreed scope.
 4. Merge the reviewed PR through the GitHub app using the head SHA to guard against unexpected updates.
 5. **Verify deployment** using the GitHub Actions Pages workflow/run for the merged commit, with a successful `deploy` job/conclusion. Also inspect the production source and the live public URLs as access permits.
@@ -98,10 +98,17 @@ A passing source check is not a published site. A passing build is not proof tha
 | GitHub app reads repo but write fails | Inspect reported permissions, operation error, branch rules, and target branch. Test a feature branch, not `main`. |
 | Direct `main` write rejected | Expected for protected branch. Use feature branch → PR → merge. |
 | `Generated pages are current` fails | Update source data or `health/build-v2.mjs`, regenerate outputs, then rerun checks. |
+| CI or Pages queued with no assigned runner/steps | Verify run and job status, exact commit SHA, other workflows, repository settings read-only if relevant, and the last successful Pages deployment. This is a scheduling blocker, not evidence of a code failure. Keep approved changes intact; do not merge pending production checks, force deployments, or change DNS/hosting/security. If warranted, retry a stalled/cancelled job; do not open duplicate PRs or commit speculative changes. Recheck and report actual state. |
 | Build passed, but live change is not visible | Inspect Pages workflow, deployed commit, asset paths, browser caching, and actual live page before asserting success. |
 | Product/teaser image cropped on tablet | Inspect `object-fit`, aspect ratio, and container dimensions; test tablet viewport and ask for Safari visual verification when appropriate. |
 | Amazon click not tracked | Verify the exact destination, affiliate tag, clickable elements, link `rel`, and GoatCounter click attribute separately; do not simulate purchases or promise commission attribution. |
 | Uploaded binary inaccessible in one tool | Diagnose the file bridge/storage step; do not invent a raw URL or replace the image without the owner's knowledge. |
+
+### Verified Learning release incident: December 30–31, 2026
+
+The first Learning preview was merged, but Pages remained queued with no runner. Production PR #93 was merged with checks still queued (a release-process deviation). The public site remained at the previous deployment and returned 404 for new URLs. The GitHub app showed correct production source and matching Pages trigger; the same workflow had deployed the previous release successfully. Multiple jobs on different runner labels were queued. Retrying the cancelled Pages job and opening a legitimate new QA coverage PR #94 initially also queued. The precise scheduling root cause was not established; do not infer a DNS or source problem.
+
+Later on December 30, Pages run [52811915867](https://github.com/behshad-code/behshad.com/actions/runs/52811915867) and browser QA run [52833366763](https://github.com/behshad-code/behshad.com/actions/runs/52833366763) succeeded (78 checks, zero failures/errors). On December 31 live navigation, routes, responsive viewports and artwork were verified, #94 was merged, and the sandbox alone was removed in #95; Pages run [53025110016](https://github.com/behshad-code/behshad.com/actions/runs/53025110016) succeeded. No DNS, hosting or security changes were necessary. The lasting lesson is to gate promotion on CI and actual hosted preview verification (unless the owner explicitly waives preview review, never required CI); gate release claims on actual deployment and live browser tests, and clean up separately. See [Learning publishing procedure](../learning/README.md) for exact steps.
 
 ## 7. Continuity contract for future assistants
 
