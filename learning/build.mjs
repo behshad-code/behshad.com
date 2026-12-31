@@ -62,7 +62,7 @@ ${footer}</body></html>
 `;
 }
 function crumbs(article){
-  return `<nav class="learning-crumbs" aria-label="Breadcrumb"><a href="${beyond}">Beyond Work</a><span aria-hidden="true">/</span>${article?`<a href="${base}">Learning</a><span aria-hidden="true">/</span><span aria-current="page">${esc(article.title.split(',')[0])}</span>`:'<span aria-current="page">Learning</span>'}</nav>`;
+  return `<nav class="learning-crumbs" aria-label="Breadcrumb"><a href="${beyond}">Beyond Work</a><span aria-hidden="true">/</span>${article?`<a href="${base}">Learning</a><span aria-hidden="true">/</span><span aria-current="page">${esc(article.title.includes(' — ')?article.title.split(' — ')[0]:article.title.split(',')[0])}</span>`:'<span aria-current="page">Learning</span>'}</nav>`;
 }
 const categories=[...new Set(articles.map(a=>a.category))];
 const filter=categories.length>1?`<div class="library-filter"><label for="category-filter">Topic</label><select id="category-filter"><option value="all">All topics</option>${categories.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('')}</select></div>`:'';
@@ -73,8 +73,9 @@ articles.forEach((a,i)=>{
   const toc=a.chapters.map(([id,label])=>`<li><a href="#${esc(id)}">${esc(label)}</a></li>`).join('');
   const prev=articles[i-1], next=articles[i+1];
   const navigation=`<nav class="lesson-nav" aria-label="Lesson navigation">${prev?`<a rel="prev" href="${base+prev.slug}/">← ${esc(prev.title)}</a>`:''}<a href="${base}">← Learning library</a>${next?`<a rel="next" href="${base+next.slug}/">${esc(next.title)} →</a>`:''}<a href="${beyond}">Beyond Work →</a></nav>`;
-  const [mainTitle,...rest]=a.title.split(', ');
-  const heroTitle=rest.length?`${esc(mainTitle)},<br><span>${esc(rest.join(', '))}</span>`:esc(a.title);
+  const separator=a.title.includes(' — ')?' — ':', ';
+  const [mainTitle,...rest]=a.title.split(separator);
+  const heroTitle=rest.length?`${esc(mainTitle)}${separator===' — '?'&nbsp;—':separator.trimEnd()}<br><span>${esc(rest.join(separator))}</span>`:esc(a.title);
   const date=a.datePublished?`<span aria-hidden="true">·</span><time datetime="${esc(a.datePublished)}">${new Date(a.datePublished+'T12:00:00Z').toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric',timeZone:'UTC'})}</time>`:'';
   const body=`<main id="main-content"><article><header class="lesson-hero"><div class="learning-wrap">${crumbs(a)}<div class="lesson-hero-grid"><div><p class="learning-kicker">${esc(a.category)}</p><h1>${heroTitle}</h1><p class="lesson-deck">${esc(a.description)}</p><div class="lesson-meta"><span>By ${esc(a.author)}</span><span aria-hidden="true">·</span><span>${a.time} min read</span>${date}</div></div><figure><img src="${base+a.hero}" alt="${esc(a.imageAlt)}" width="1280" height="853" fetchpriority="high" decoding="async"></figure></div></div></header><nav class="lesson-toc" aria-label="Article sections"><div class="learning-wrap"><strong>In this lesson</strong><ul>${toc}</ul></div></nav><div class="lesson-body">${a.body}${navigation}</div></article></main>`;
   write(a.slug+'/index.html',doc({title:a.title+' | Behshad Beheshti',description:a.description,url:base+a.slug+'/',social:a.social,alt:a.imageAlt,type:'article',structured:schema([['Home','/'],['Beyond Work',beyond],['Learning',base],[a.title,base+a.slug+'/']],a),body}));
