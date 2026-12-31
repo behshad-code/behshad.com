@@ -10,6 +10,7 @@ on:
       - 'transformation/**'
       - 'health/**'
       - 'ballot/**'
+      - 'learning/**'
       - 'index.html'
       - 'site.*'
       - 'sitemap.xml'
