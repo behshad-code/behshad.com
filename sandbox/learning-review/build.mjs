@@ -3,6 +3,7 @@
  * For approved production only: supply --production --out=PATH, datePublished in catalog.
  */
 import fs from 'node:fs';
+import {createHash} from 'node:crypto';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 const source=path.dirname(fileURLToPath(import.meta.url));
@@ -16,6 +17,8 @@ const site='https://behshad.com';
 const beyond=prod?'/#beyond':'/sandbox/learning-review/beyond/#beyond';
 const catalog=JSON.parse(fs.readFileSync(path.join(source,'catalog.json'),'utf8'));
 const read=p=>fs.readFileSync(path.join(source,p),'utf8');
+// Bust stale browser and CDN caches when shared editorial styles change.
+const cssVersion=createHash('sha256').update(read('learning.css')).digest('hex').slice(0,12);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const json=v=>JSON.stringify(v).replace(/</g,'\\u003c');
 const write=(file,content)=>{let p=path.join(out,file);fs.mkdirSync(path.dirname(p),{recursive:true});fs.writeFileSync(p,content)};
@@ -54,7 +57,7 @@ function doc({title,description,url,social,alt,type='website',structured,body}){
 <meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(description)}"><meta name="twitter:image" content="${image}"><meta name="twitter:image:alt" content="${esc(alt)}">
 <script type="application/ld+json">${json(structured)}</script>
-<link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="/footer.css"><link rel="stylesheet" href="${base}learning.css">
+<link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="/footer.css"><link rel="stylesheet" href="${base}learning.css?v=${cssVersion}">
 <script src="${base}learning.js" defer></script></head>
 <body class="learning-page">${preview}<a class="learning-skip" href="#main-content">Skip to content</a>${header}
 ${body}
