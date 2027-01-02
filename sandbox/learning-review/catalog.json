@@ -255,6 +255,56 @@
           "References"
         ]
       ]
+    },
+    {
+      "slug": "loss-aversion",
+      "title": "Loss Aversion and Prospect Theory, Why Your Brain Fears Losing More Than It Loves Winning",
+      "category": "Mental models",
+      "description": "Why gains and losses feel different, how framing reshapes decisions, and what that means for leadership, change and judgment.",
+      "author": "Behshad Beheshti",
+      "thumbnail": "assets/loss-aversion-card.webp",
+      "hero": "assets/loss-aversion-hero.webp",
+      "social": "assets/loss-aversion-social.jpg",
+      "imageAlt": "An engraved brass balance scale with two identical gold coins tipped toward the loss side, against a midnight navy background.",
+      "content": "content/loss-aversion.html",
+      "chapters": [
+        [
+          "why",
+          "Why it matters"
+        ],
+        [
+          "story",
+          "The story"
+        ],
+        [
+          "concept",
+          "The core concept"
+        ],
+        [
+          "visual",
+          "Visual learning"
+        ],
+        [
+          "mental-model",
+          "The mental model"
+        ],
+        [
+          "application",
+          "Executive application"
+        ],
+        [
+          "mistakes",
+          "Common mistakes"
+        ],
+        [
+          "takeaway",
+          "Take it with you"
+        ],
+        [
+          "references",
+          "References"
+        ]
+      ]
     }
   ]
 }
