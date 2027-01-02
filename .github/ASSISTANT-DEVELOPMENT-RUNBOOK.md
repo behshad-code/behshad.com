@@ -4,9 +4,23 @@
 **Production branch:** `main` (protected; use a branch and pull request)  
 **Published site:** `https://behshad.com/` through GitHub Pages  
 **Scope:** Main website, Men's Health Compass, Ballot Compass, Learning library, and future subprojects  
-**Maintained:** December 31, 2026
+**Maintained:** January 2, 2027
 
 > **Start here in every fresh development session.** This runbook is a durable, repository-backed reference. Do not depend on assumptions about chat memory, shell availability, cached credentials, or an earlier tool configuration.
+
+## Learning articles: standing release mandate and lean workflow (January 2, 2027)
+
+**Every new Learning story goes to production.** "Next article" and "same approach" authorize the full release: prepare, test, publish, verify live, retire the preview. Never stop at the sandbox or ask again for routine approval. Pause only for an explicit draft-only request or a material blocker requiring the owner's decision. This standing authorization applies to Learning only; required CI and security gates remain unchanged.
+
+**Lesson learned:** PRs #109–110 prepared lessons 5 and 6, but the assistant stopped at the sandbox while production showed only four. After the owner corrected this, [#112](https://github.com/behshad-code/behshad.com/pull/112) published both (93 browser checks, zero failures/errors; Pages run 53344066517). [#113](https://github.com/behshad-code/behshad.com/pull/113) retired the sandbox (Pages run 53344456943). Completion requires a working canonical live article and the expected library count (previous production count + new stories), not just a preview, commit or build.
+
+**Token-efficient execution checklist** (follow the detailed [Learning procedure](../learning/README.md)):
+
+- Read mandatory guidance once per workstream. Confirm current main SHA/catalog/open work; reuse verified instructions, source blobs and QA evidence in the same session unless changed. Never re-audit the entire site for each story.
+- Batch independent connector reads/checks. Keep full existing manuscripts, builder output, diffs and binary data in working state; surface only necessary excerpts, file paths, hashes and compact results. Materialize existing sources for the builder without reprinting them. Reuse unchanged image blobs, templates, styling and validated research; never regenerate unrelated artwork or content.
+- Edit/fact-check only the new manuscript, create meaningful optimized artwork, append the catalog, and use the existing builder and first-party sandbox. Test new visuals and responsive navigation; use the catalog-driven CI for full-library regression. No redundant mockups, alternate hosting or duplicated QA; promote exact reviewed blobs with production dates and sitemap entries.
+- Check exact scoped PR head and all applicable CI before merging. Poll compact run/job summaries at reasonable intervals; fetch detailed logs only when needed. Locate Pages by merged SHA (including `dynamic` event), confirm build/deploy success, then verify live canonical URLs, lesson count, links, images, sitemap and responsive behavior. Reload stale browser pages before diagnosing a deployment issue.
+- After live verification, separately remove only the retired review sandbox and confirm its 404 and continued production operation. Close with the live article/library URLs, count, QA/deployment result and any real limitation. Do not repeat the article text or lengthy recaps. If blocked, state the specific blocker and preserve work; do not claim publication.
 
 ## 1. One approved access path: the connected GitHub app
 
@@ -49,7 +63,7 @@ Before making changes:
 
 **Use a surgical, issue-specific change.** Do not redesign previously approved material unless asked.
 
-1. Resolve scope and explicit user approval. For feature publication, a proposed design is **not** permission to publish; wait for the user's approval or "GO." Documentation and investigation can be performed without modifying live site content.
+1. Resolve scope and explicit user approval. For feature publication, a proposed design is **not** permission to publish; wait for the user's approval or "GO" unless applicable standing authorization has already been given (as for Learning articles above). Documentation and investigation can be performed without modifying live site content.
 2. Create/reuse a specific feature branch based on the current `main`; avoid collisions and inspect preexisting branches before reusing them.
 3. Use GitHub connector operations to read and modify UTF-8 content:
    - `fetch_file` to read content and exact blob SHA.
